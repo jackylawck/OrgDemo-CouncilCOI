@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contentVersion": "3.1.1.0",
+  "metadata": {
+    "flowName": "OrgDemo-CouncilCOI-Deterministic-Orchestration",
+    "repository": "OrgDemo-CouncilCOI",
+    "version": "3.1.1",
+    "author": "羅子淇 (Jacky Law)",
+    "executionEngine": "Google Apps Script (V8 Runtime) bound to Google Sheets, Forms, Drive & Gmail",
+    "sourceScript": "scripts/Code_v3_1_Hardened.gs",
+    "governanceAlignment": [
+      "Hong Kong Prevention of Bribery Ordinance (Cap. 201) & ICAC Professional Body Guidelines",
+      "Hong Kong PDPO Cap. 486 (DPP1-DPP4 Data Minimization & Offline Sensitive Channel)",
+      "ISO/IEC 27001:2022 (Default-Deny Access Control, Drift Remediation & Tamper-Evident Logging)",
+      "ISO/IEC 27701:2019 (Time-Bound Purpose Limitation & Automated Privilege Revocation)",
+      "ISO 37000:2021 (Council Accountability & Maker-Checker Segregation of Duties)"
+    ],
+    "aiGovernanceScopeOut": {
+      "usesAIOrML": false,
+      "decisionMechanism": "100% Deterministic Boolean Gates, Exact Substring Keyword Matching & Human Chair Override",
+      "scopedOutFrameworks": [
+        "EU AI Act (Regulation (EU) 2024/1689)",
+        "ISO/IEC 42001:2023",
+        "CAC Generative AI & Algorithm Regulations"
+      ]
+    },
+    "sanitizationNotice": "All Google Form IDs, Spreadsheet IDs, Drive Folder IDs, and email addresses below are synthetic demo placeholders."
+  },
+  "sanitizedResources": {
+    "spreadsheetId": "00000000-DEMO-COI-GOVERNANCE-SHEET",
+    "declarationFormId": "00000000-DEMO-FORM-COI-01",
+    "declarationFormCode": "Demo-Form-COI-01",
+    "archiveRootFolderName": "COI_Compliance_Audit_Archives",
+    "rolePlaceholders": {
+      "CHAIR_NOTIFY_EMAIL": "chair@orgdemo.org",
+      "CHAIR_DRIVE_EMAIL": "chair@orgdemo.org",
+      "SECRETARIAT_NOTIFY_EMAIL": "secretariat@orgdemo.org",
+      "SECRETARIAT_DRIVE_EMAIL": "secretariat@orgdemo.org",
+      "EXTERNAL_ANCHOR_EMAIL": "hon.treasurer@orgdemo.org",
+      "ADMIN_ALERT_EMAIL": "governance.admin@orgdemo.org"
+    }
+  },
+  "concurrencyAndAtomicity": {
+    "lockMechanism": "LockService.getScriptLock()",
+    "reentrantDepthTracking": true,
+    "waitLockTimeoutMs": 25000,
+    "preUnlockGuarantee": "SpreadsheetApp.flush()",
+    "commitThenNotifySequence": [
+      "1. assertSchemasValid_(ss) [Fail-Closed v3.1.1 Schema Verification]",
+      "2. Execute Google Drive ACL Provisioning or Recursive PRIVATE Lockout",
+      "3. Upsert Composite Key (Term_Year|Meeting_ID|Agenda_ID|Member_ID) in COI_State_Index",
+      "4. Append Immutable Record to COI_Responses",
+      "5. Append SHA-256 Hash-Chained Entry to Owner-Protected Audit_Log",
+      "6. Flush Spreadsheet Buffer & Release Script Lock",
+      "7. Execute Non-Blocking safeNotify_() Email Queue (Failures Logged as NOTIFY_FAILED)"
+    ]
+  },
+  "triggers": {
+    "Trigger_01_PreMeeting_Dispatch": {
+      "type": "ManualMenuOperation",
+      "handlerFunction": "dispatchPreMeetingCOI",
+      "actor": "Secretariat_Operator",
+      "preConditions": [
+        "Form EmailCollectionType === VERIFIED",
+        "Agenda Lifecycle_State in ['DRAFT', 'OPEN']"
+      ],
+      "actions": [
+        "Create per-agenda Drive Folder with Access.PRIVATE / Permission.NONE",
+        "Grant strict Viewer to CHAIR_DRIVE_EMAIL and Editor to SECRETARIAT_DRIVE_EMAIL (trash orphan folder on ACL failure)",
+        "Update Lifecycle_State to OPEN via header-name mapping",
+        "Generate per-member pre-filled Demo-Form-COI-01 URLs and dispatch via safeNotify_()"
+      ]
+    },
+    "Trigger_02_On_COI_Form_Submit": {
+      "type": "InstallableFormSubmitTrigger",
+      "sourceForm": "Demo-Form-COI-01",
+      "handlerFunction": "onCOIFormSubmit",
+      "identityEnforcement": "FormApp.EmailCollectionType.VERIFIED",
+      "decisionPipeline": [
+        {
+          "gateId": "GATE-00",
+          "name": "Schema_Integrity_Assertion",
+          "rule": "validateAllSheetSchemas_(ss).ok === true",
+          "onFail": "Abort write immediately (SCHEMA_MISMATCH) to prevent column shift corruption"
+        },
+        {
+          "gateId": "GATE-01",
+          "name": "Verified_Email_Config_Check",
+          "rule": "checkFormVerifiedEmailMode_(form).ok === true && submittedEmail !== ''",
+          "onFail": {
+            "state": "IDENTITY_CONFIG_FAIL",
+            "aclAction": "NONE (Fail-Closed)",
+            "alertRecipients": ["governance.admin@orgdemo.org", "chair@orgdemo.org"]
+          }
+        },
+        {
+          "gateId": "GATE-02",
+          "name": "Whitelist_And_AntiSpoofing_Verification",
+          "rule": "member.Status === 'ACTIVE' && submittedEmail === member.Google_Drive_Email",
+          "onFail": {
+            "state": "IDENTITY_FAIL",
+            "aclAction": "REJECTED: IDENTITY_MISMATCH (Zero Drive access granted)",
+            "alertRecipients": ["chair@orgdemo.org", "secretariat@orgdemo.org"]
+          }
+        },
+        {
+          "gateId": "GATE-03",
+          "name": "Agenda_Lifecycle_And_Expiry_Window",
+          "rule": "agenda.Lifecycle_State === 'OPEN' && now <= agenda.Access_Expiry_Time",
+          "onFail": {
+            "state": "LIFECYCLE_CLOSED_OR_EXPIRED",
+            "aclAction": "REJECTED: Outside authorized disclosure window"
+          }
+        },
+        {
+          "gateId": "GATE-04",
+          "name": "Conflict_Declaration_And_Graceful_Recusal",
+          "condition": "conflictCode !== 'CLEAR' || categoryCode === 'CAT_OFFLINE_SENSITIVE'",
+          "actions": [
+            "revokeUserAccessRecursivelyStrict_(folder, expectedEmail)",
+            "Lock folder & child files to PRIVATE and strip group/domain/anyone permissions via Drive API",
+            "Commit state = CONFLICT_LOCKED (or ACL_FAILED on error)",
+            "Send courteous Graceful Recusal confirmation email to Council Member",
+            "Send conflict alert to President / Committee Chair"
+          ]
+        },
+        {
+          "gateId": "GATE-05",
+          "name": "Anti_AutoClear_Resubmission_Guard",
+          "condition": "prevStatus in ['CONFLICT_LOCKED', 'PENDING_CHAIR_OVERRIDE'] && conflictCode === 'CLEAR'",
+          "actions": [
+            "Maintain recursive Drive isolation (prevent self-clearing a prior conflict)",
+            "Commit state = PENDING_CHAIR_OVERRIDE",
+            "Notify President / Committee Chair for manual review"
+          ]
+        },
+        {
+          "gateId": "GATE-06",
+          "name": "Annual_Governance_Baseline_Gate",
+          "condition": "Missing/duplicate Term_Year baseline row OR !Code_of_Conduct_Signed OR !Integrity_Check_Passed",
+          "actions": [
+            "Maintain zero Drive access",
+            "Commit state = HOLD_GOVERNANCE_GATE",
+            "Notify Chair & Secretariat (PDPO compliant: binary flags only)"
+          ]
+        },
+        {
+          "gateId": "GATE-07",
+          "name": "Standing_COI_Keyword_Overlap_Detection",
+          "condition": "Agenda_Title matches term-bound Annual_Standing_COI Overlap_Keywords",
+          "actions": [
+            "Hold Drive provisioning pending human adjudication",
+            "Commit state = PENDING_CHAIR_OVERRIDE",
+            "Notify Chair with matched affiliation and keywords"
+          ]
+        },
+        {
+          "gateId": "GATE-08",
+          "name": "Verified_TimeBound_Drive_Provisioning",
+          "condition": "All upstream gates passed",
+          "actions": [
+            "grantViewerStrict_(folder, expectedEmail) with secondary ACL membership verification",
+            "Commit state = GRANTED (or ACL_FAILED on verification failure)",
+            "Send time-bound Viewer access link via safeNotify_()"
+          ]
+        }
+      ]
+    },
+    "Trigger_03_Chair_Human_Override": {
+      "type": "ManualMenuOperation",
+      "handlerFunction": "chairOverrideGrantAccess",
+      "actor": "President_or_Committee_Chair",
+      "requiredAuditFields": ["overrideBy", "overrideReason"],
+      "actions": [
+        "Verify agenda is OPEN and unexpired",
+        "Grant strict Drive Viewer with secondary verification",
+        "Commit state = GRANTED_BY_OVERRIDE and append CHAIR_OVERRIDE_GRANT to SHA-256 Audit_Log"
+      ]
+    },
+    "Trigger_04_ISO27001_ACL_Drift_Remediation": {
+      "type": "TimeDrivenTrigger",
+      "schedule": "Every 6 hours",
+      "handlerFunction": "detectAndFixAclDrift",
+      "actions": [
+        "Compare actual Drive folder/file ACLs against COI_State_Index authorized whitelist",
+        "Reset unauthorized link sharing to PRIVATE and strip unauthorized users/groups/domains",
+        "Enforce setShareableByEditors(false) and copyRequiresWriterPermission: true (when Drive API enabled)",
+        "Log ACL_DRIFT_REMEDIATED or ACL_DRIFT_FIX_INCOMPLETE and alert Chair/Admin"
+      ]
+    },
+    "Trigger_05_TimeBound_Expiry_Revocation": {
+      "type": "TimeDrivenTrigger",
+      "schedule": "Every 1 hour",
+      "handlerFunction": "revokeExpiredMeetingAccess",
+      "actions": [
+        "Identify OPEN agendas past Access_Expiry_Time",
+        "Recursively revoke all Council Member permissions while preserving Owner/Chair/Secretariat",
+        "Transition Agenda Lifecycle_State to REVOKED and sync member rows to REVOKED_EXPIRED",
+        "Record exact per-agenda revoked count in SHA-256 Audit_Log"
+      ]
+    },
+    "Trigger_06_PostMeeting_PDF_And_OutOfBand_Anchor": {
+      "type": "HybridTrigger",
+      "handlers": [
+        {
+          "function": "generatePostMeetingAuditPDF",
+          "trigger": "Manual Post-Meeting Closeout",
+          "outputs": [
+            "CJK-rendered PDF saved to PRIVATE COI_Compliance_Audit_Archives",
+            "Binary SHA-256 digest written to Audit_Log (Artifact_SHA256)",
+            "Email backup sent to Chair, Secretariat & Independent External Anchor"
+          ]
+        },
+        {
+          "function": "sendDailyHashAnchor",
+          "trigger": "Daily 23:00 HKT",
+          "outputs": [
+            "Run verifyAuditChainIntegrity()",
+            "Dispatch daily head Row_Hash out-of-band to EXTERNAL_ANCHOR_EMAIL (Honorary Treasurer / Auditor)"
+          ]
+        }
+      ]
+    }
+  }
+}
