@@ -1,9 +1,10 @@
 "use strict";
 
-const CACHE_NAME = "orgdemo-councilcoi-v3.1.2";
+const CACHE_NAME = "orgdemo-councilcoi-v3.1.5";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
+  "./styles.css",
   "./i18n.js",
   "./app.js",
   "./manifest.webmanifest",
