@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /OrgDemo-CouncilCOI/scripts/
+Disallow: /OrgDemo-CouncilCOI/schemas/
+Disallow: /OrgDemo-CouncilCOI/flows/
+Disallow: /OrgDemo-CouncilCOI/evidence/
+
+Sitemap: https://jackylawck.github.io/OrgDemo-CouncilCOI/sitemap.xml
