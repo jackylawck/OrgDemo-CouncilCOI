@@ -2,12 +2,11 @@
 
 window.COUNCIL_COI_I18N = {
   "zh-HK": {
-    pageTitle: "OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型 — 羅子淇 (Jacky Law)",
+    pageTitle: "OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型",
     langToggle: "English",
-    repoBadge: "OrgDemo-CouncilCOI · 參考原型 v3.1.4",
+    repoBadge: "OrgDemo-CouncilCOI · 參考原型 v3.1.5",
     heroTitle: "專業學會利益衝突管治參考架構原型",
     heroSubtitle: "專為理事會、專責委員會及評審小組設計的零授權雲端權限隔離與防篡改偵測審計示範（Google Workspace 參考實作）",
-    heroAuthor: "架構設計與參考實作：羅子淇 (Jacky Law)",
     pills: [
       "控制項對齊：香港防止賄賂條例及廉署指引",
       "對齊私隱條例資料最小化原則",
@@ -83,7 +82,7 @@ window.COUNCIL_COI_I18N = {
       PENDING_CHAIR_OVERRIDE: "待主席人工覆核"
     },
     aclLabels: {
-      INIT_READY: "v3.1.4 就緒；表單已鎖定實名驗證模式",
+      INIT_READY: "v3.1.5 就緒；表單已鎖定實名驗證模式",
       GRANTED_VIEWER_VERIFIED: "已通過二次核驗並開通限時唯讀權限",
       IDENTITY_MISMATCH: "拒絕開權：提交帳號與白名單不符",
       GRACEFUL_RECUSAL_LOCKED: "已遞歸鎖定資料夾不公開並完成避席備案",
@@ -127,7 +126,7 @@ window.COUNCIL_COI_I18N = {
       grantChairTitle: (agendaId) => `✅ 會長監督視角：M001 通過全部閘門並獲授限時權限（${agendaId}）`,
       grantChairDesc: "M001 已通過實名核驗、年度守則基準與常設利益比對，系統完成二次雲端權限核實並寫入 SHA-256 審計鏈。"
     },
-    footerCredit: "OrgDemo-CouncilCOI · 羅子淇 (Jacky Law) 開源參考實作 · 非官方認證之架構示範原型",
+    footerCredit: "OrgDemo-CouncilCOI · 開源參考實作 · 非官方認證之架構示範原型",
     footerLinks: {
       repo: "GitHub 儲存庫",
       compliance: "法規適用與零 AI 聲明",
@@ -136,12 +135,11 @@ window.COUNCIL_COI_I18N = {
   },
 
   en: {
-    pageTitle: "OrgDemo-CouncilCOI | Professional Body COI Governance Reference Prototype — 羅子淇 (Jacky Law)",
+    pageTitle: "OrgDemo-CouncilCOI | Professional Body COI Governance Reference Prototype",
     langToggle: "繁體中文",
-    repoBadge: "OrgDemo-CouncilCOI · Reference Prototype v3.1.4",
+    repoBadge: "OrgDemo-CouncilCOI · Reference Prototype v3.1.5",
     heroTitle: "Professional Body COI Governance Reference Prototype",
     heroSubtitle: "Zero-License Google Workspace Reference Implementation for Council & Committee Drive ACL Isolation and Tamper-Evident Audit Logging",
-    heroAuthor: "Reference Architecture & Implementation by 羅子淇 (Jacky Law)",
     pills: [
       "Control-Mapped: HK Cap. 201 & ICAC",
       "Aligned: PDPO (Cap. 486) Minimization",
@@ -217,7 +215,7 @@ window.COUNCIL_COI_I18N = {
       PENDING_CHAIR_OVERRIDE: "PENDING_CHAIR_OVERRIDE"
     },
     aclLabels: {
-      INIT_READY: "v3.1.4 Ready; EmailMode=VERIFIED",
+      INIT_READY: "v3.1.5 Ready; EmailMode=VERIFIED",
       GRANTED_VIEWER_VERIFIED: "GRANTED_VIEWER_VERIFIED",
       IDENTITY_MISMATCH: "REJECTED: IDENTITY_MISMATCH",
       GRACEFUL_RECUSAL_LOCKED: "GRACEFUL_RECUSAL_LOCKED_PRIVATE",
@@ -261,7 +259,7 @@ window.COUNCIL_COI_I18N = {
       grantChairTitle: (agendaId) => `✅ Chair Oversight: M001 Cleared & Provisioned (${agendaId})`,
       grantChairDesc: "Identity verification, annual baseline check, and standing COI screening all passed. Secondary ACL verification confirmed Viewer grant."
     },
-    footerCredit: "OrgDemo-CouncilCOI · Open-Source Reference Implementation by 羅子淇 (Jacky Law) · Non-Certified Architectural Prototype",
+    footerCredit: "OrgDemo-CouncilCOI · Open-Source Reference Implementation · Non-Certified Architectural Prototype",
     footerLinks: {
       repo: "GitHub Repository",
       compliance: "Compliance & Zero-AI Statement",
