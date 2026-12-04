@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jackylawck.github.io/OrgDemo-CouncilCOI/schemas/council_coi_governance_schema.json",
+  "title": "OrgDemo-CouncilCOI Governance & Drive ACL Isolation Schema",
+  "description": "Data model, Google Drive Folder ACL isolation matrix, SHA-256 tamper-evident audit chain specification, and regulatory scope-out metadata for Professional Bodies and NGOs.",
+  "type": "object",
+  "required": [
+    "systemMetadata",
+    "workspaceResources",
+    "routingAndGateRules"
+  ],
+  "properties": {
+    "systemMetadata": {
+      "type": "object",
+      "properties": {
+        "repository": { "const": "OrgDemo-CouncilCOI" },
+        "author": { "const": "羅子淇 (Jacky Law)" },
+        "architecturePattern": { "const": "Zero-License Council & Committee COI Governance Engine (Non-AI Deterministic)" },
+        "targetSector": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [
+            "Hong Kong Professional Bodies & Learned Societies",
+            "Chambers of Commerce & Trade Associations",
+            "NGOs & Charitable Governing Boards"
+          ]
+        },
+        "applicableFrameworks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [
+            "Hong Kong Prevention of Bribery Ordinance (Cap. 201)",
+            "ICAC Best Practice Checklist: Governance & Internal Control in NGOs / Professional Bodies",
+            "Hong Kong Personal Data (Privacy) Ordinance (Cap. 486 - DPP1, DPP2, DPP4)",
+            "ISO 37000:2021 (Governance of Organizations)",
+            "ISO/IEC 27001:2022 (Access Control & Drift Remediation)",
+            "ISO/IEC 27701:2019 (Privacy Information Management)"
+          ]
+        },
+        "scopedOutRegulations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "regulation": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          },
+          "default": [
+            {
+              "regulation": "EU AI Act (Regulation (EU) 2024/1689)",
+              "reason": "System relies strictly on deterministic boolean gates, exact keyword overlap matching, and cryptographic SHA-256 hash chaining with human-in-the-loop override; contains zero AI/ML algorithms."
+            },
+            {
+              "regulation": "ISO/IEC 42001:2023",
+              "reason": "No AI model training, inference, or probabilistic scoring lifecycle exists."
+            },
+            {
+              "regulation": "CAC Generative AI Regulations (Mainland China)",
+              "reason": "Zero generative AI capability; deployed strictly within private Google Workspace tenancies."
+            }
+          ]
+        }
+      }
+    },
+    "workspaceResources": {
+      "type": "object",
+      "properties": {
+        "Confidential_Agenda_Folders": {
+          "type": "object",
+          "description": "Per-agenda isolated Google Drive repositories initialized in PRIVATE sharing mode (Default-Deny).",
+          "properties": {
+            "sharingAccess": { "const": "PRIVATE" },
+            "defaultPermission": { "const": "NONE" },
+            "copyRequiresWriterPermission": { "const": true },
+            "authorizedRoles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "default": [
+                "President_or_Committee_Chair_Viewer",
+                "Secretariat_Editor",
+                "Cleared_Council_Member_TimeBound_Viewer"
+              ]
+            },
+            "driftMonitorIntervalHours": { "const": 6 },
+            "autoRevokeIntervalHours": { "const": 1 }
+          }
+        },
+        "Annual_Governance_Baseline": {
+          "type": "object",
+          "description": "Term-bound annual compliance gate enforcing PDPO data minimization via binary clearance flags.",
+          "properties": {
+            "partitionKey": { "const": "Term_Year" },
+            "narrativeCriminalDetailsStored": { "const": false },
+            "requiredClearanceFlags": {
+              "type": "array",
+              "items": { "type": "string" },
+              "default": ["Code_of_Conduct_Signed", "Integrity_Check_Passed"]
+            }
+          }
+        },
+        "Audit_Log": {
+          "type": "object",
+          "description": "Owner-protected append-only ledger secured by plain-text formatting and SHA-256 hash chaining.",
+          "properties": {
+            "sheetProtection": { "const": "Owner_Only_Domain_Edit_Disabled" },
+            "hashAlgorithm": { "const": "SHA-256" },
+            "outOfBandAnchorSchedule": { "const": "Daily 23:00 HKT to Independent Honorary Treasurer / Auditor" }
+          }
+        }
+      }
+    },
+    "routingAndGateRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scenarioCode", "identityVerified", "declarationStatus", "resultingState", "driveAclAction"],
+        "properties": {
+          "scenarioCode": { "type": "string" },
+          "identityVerified": { "type": "boolean" },
+          "declarationStatus": { "enum": ["CLEAR", "POTENTIAL", "ACTUAL", "OFFLINE_SENSITIVE"] },
+          "resultingState": {
+            "enum": [
+              "GRANTED",
+              "CONFLICT_LOCKED",
+              "PENDING_CHAIR_OVERRIDE",
+              "HOLD_GOVERNANCE_GATE",
+              "IDENTITY_FAIL",
+              "GRANTED_BY_OVERRIDE",
+              "REVOKED_EXPIRED"
+            ]
+          },
+          "driveAclAction": { "type": "string" }
+        }
+      }
+    }
+  }
+}
