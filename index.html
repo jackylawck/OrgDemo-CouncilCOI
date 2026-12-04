@@ -8,29 +8,29 @@
   <meta name="google-site-verification" content="JZ5UohX-CcP_fQV0_DI9VadkKY4ZoTTkUifL88-fIcY" />
 
   <!-- 🔍 基礎 SEO 核心標籤 -->
-  <title>OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型</title>
-  <meta name="description" content="OrgDemo-CouncilCOI 是一個面向香港專業學會理事會及專責委員會的零授權利益衝突（COI）管治參考實作原型。基於 Google Workspace 與確定性規則引擎，示範預設零權限權限隔離、體面避席流程與 SHA-256 防篡改偵測審計日誌。" />
-  <meta name="keywords" content="OrgDemo-CouncilCOI, 利益衝突申報, 專業學會管治, Google Workspace, Apps Script, Drive ACL 隔離, SHA-256 雜湊鏈, Governance-as-Code, PDPO 資料最小化, 參考實作" />
+  <title>OrgDemo-CouncilCOI | 理事會及委員會利益衝突申報系統（互動示範）</title>
+  <meta name="description" content="專為香港專業學會理事會、專責委員會及評審小組設計的零授權利益衝突（COI）申報與機密文件權限隔離示範原型。基於 Google Workspace 運作，示範會前實名申報、體面避席隔離、會後自動撤權與防改動審計紀錄。" />
+  <meta name="keywords" content="OrgDemo-CouncilCOI, 利益衝突申報, 專業學會管治, 理事會會議, Google Workspace, Apps Script, Drive 權限隔離, SHA-256 審計紀錄, PDPO 資料最小化, 參考實作" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://jackylawck.github.io/OrgDemo-CouncilCOI/" />
 
   <!-- 🌐 Open Graph / LinkedIn / WhatsApp 社交預覽卡片 -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jackylawck.github.io/OrgDemo-CouncilCOI/" />
-  <meta property="og:title" content="OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型" />
-  <meta property="og:description" content="零 AI 確定性規則引擎：示範 Google Drive 預設零權限隔離、職責分離與 SHA-256 防篡改偵測審計鏈（對齊香港防貪及私隱控制原則）。" />
+  <meta property="og:title" content="OrgDemo-CouncilCOI | 理事會及委員會利益衝突申報系統（互動示範）" />
+  <meta property="og:description" content="開會前先申報，無衝突先睇到機密文件；有衝突即自動隔離並體面避席，全程保留不可偷改的審計紀錄（Google Workspace 參考實作）。" />
   <meta property="og:image" content="https://jackylawck.github.io/OrgDemo-CouncilCOI/icon-512.png" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
-  <meta property="og:image:alt" content="OrgDemo-CouncilCOI 管治參考架構圖示" />
+  <meta property="og:image:alt" content="OrgDemo-CouncilCOI 管治參考原型圖示" />
   <meta property="og:locale" content="zh_HK" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:site_name" content="OrgDemo-CouncilCOI" />
 
   <!-- 🐦 Twitter / X Cards -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="OrgDemo-CouncilCOI | Council & Committee COI Governance Reference Prototype" />
-  <meta name="twitter:description" content="Zero-license Google Workspace reference implementation for deterministic COI gating, Drive ACL isolation, and SHA-256 tamper-evident audit logging." />
+  <meta name="twitter:title" content="OrgDemo-CouncilCOI | Council & Committee COI Governance Simulator" />
+  <meta name="twitter:description" content="Interactive Google Workspace reference prototype showing pre-meeting COI declarations, automatic confidential folder isolation, and tamper-evident audit logs." />
   <meta name="twitter:image" content="https://jackylawck.github.io/OrgDemo-CouncilCOI/icon-512.png" />
 
   <!-- 📱 PWA 與手機加入主畫面設定 -->
@@ -71,7 +71,7 @@
     "name": "OrgDemo-CouncilCOI",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web, Google Workspace",
-    "softwareVersion": "3.1.5",
+    "softwareVersion": "3.1.6",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://jackylawck.github.io/OrgDemo-CouncilCOI/",
@@ -84,28 +84,86 @@
   <header>
     <div class="container">
       <div class="top-bar">
-        <span id="repoBadge" class="repo-badge" data-i18n="repoBadge">OrgDemo-CouncilCOI · 參考原型 v3.1.5</span>
+        <span id="repoBadge" class="repo-badge" data-i18n="repoBadge">OrgDemo-CouncilCOI · 互動示範原型 v3.1.6</span>
         <button id="langBtn" class="lang-btn" type="button" data-i18n="langToggle">English</button>
       </div>
-      <h1 id="heroTitle" data-i18n="heroTitle">專業學會利益衝突管治參考架構原型</h1>
-      <p id="heroSubtitle" class="subtitle" data-i18n="heroSubtitle">專為理事會、專責委員會及評審小組設計的零授權雲端權限隔離與防篡改偵測審計示範（Google Workspace 參考實作）</p>
+      <h1 id="heroTitle" data-i18n="heroTitle">理事會及委員會利益衝突申報系統（互動示範）</h1>
+      <p id="heroSubtitle" class="subtitle" data-i18n="heroSubtitle">開會前先申報，無衝突才可檢視機密文件；申報衝突即自動隔離並體面避席，全程保留不可偷改的審計紀錄（Google Workspace 零額外授權參考原型）。</p>
       <div class="pill-row">
-        <span class="pill" data-i18n="pills.0">控制項對齊：香港防止賄賂條例及廉署指引</span>
+        <span class="pill" data-i18n="pills.0">對齊防止賄賂條例及廉署指引</span>
         <span class="pill" data-i18n="pills.1">對齊私隱條例資料最小化原則</span>
         <span class="pill" data-i18n="pills.2">對齊 ISO 27001 / 27701 控制原則</span>
-        <span class="pill" data-i18n="pills.3">SHA-256 防篡改偵測雜湊鏈</span>
-        <span class="pill" data-i18n="pills.4">零 AI 確定性規則引擎</span>
+        <span class="pill" data-i18n="pills.3">數碼封條防篡改偵測</span>
+        <span class="pill" data-i18n="pills.4">純規則運作・零 AI 幻覺風險</span>
       </div>
     </div>
   </header>
 
   <main class="container">
+    <!-- 🧭 白話 3 步流程導覽 -->
+    <section class="card intro-card" aria-labelledby="stepsTitle">
+      <h2 id="stepsTitle" data-i18n="stepsTitle">30 秒看懂：系統如何幫學會減輕秘書處負擔？</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title" data-i18n="steps.0.title">會前實名申報</div>
+            <p class="step-desc" data-i18n="steps.0.desc">秘書處一鍵發出專屬表單，理事必須用已登記的 Google 帳號登入申報，防止連結被誤轉他人。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title" data-i18n="steps.1.title">自動開通或體面避席</div>
+            <p class="step-desc" data-i18n="steps.1.desc">無衝突者自動獲得限時唯讀權限；申報衝突者系統會自動鎖起機密資料夾並發出禮貌確認信。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title" data-i18n="steps.2.title">會後自動收權及留存證據</div>
+            <p class="step-desc" data-i18n="steps.2.desc">會議結束後自動收回文件權限，並生成帶數碼封條的審計紀錄，方便義務司庫及核數師查核。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎯 一鍵體驗 4 種常見學會情境 -->
+    <section class="card scenario-card" aria-labelledby="quickTitle">
+      <h2 id="quickTitle" data-i18n="quickTitle">快速體驗：按一下常見學會情境，即時看系統如何處理</h2>
+      <p class="section-hint" data-i18n="quickHint">無需熟悉技術設定，直接點擊下方任意情境，系統會自動套用設定並展示各方畫面：</p>
+      <div class="scenario-grid">
+        <button id="scenClear" class="scenario-btn active-scenario" type="button" data-scenario="clear">
+          <span class="scenario-badge badge-ok" data-i18n="scenarios.clear.tag">常見情況</span>
+          <strong class="scenario-name" data-i18n="scenarios.clear.title">✅ 無利益衝突，正常開會</strong>
+          <span class="scenario-desc" data-i18n="scenarios.clear.desc">實名核對無誤，自動開通限時唯讀文件</span>
+        </button>
+        <button id="scenConflict" class="scenario-btn" type="button" data-scenario="conflict">
+          <span class="scenario-badge badge-info" data-i18n="scenarios.conflict.tag">體面避席</span>
+          <strong class="scenario-name" data-i18n="scenarios.conflict.title">🤝 主動申報關聯利益</strong>
+          <span class="scenario-desc" data-i18n="scenarios.conflict.desc">自動鎖起機密文件並發出禮貌備案確認信</span>
+        </button>
+        <button id="scenSpoof" class="scenario-btn" type="button" data-scenario="spoof">
+          <span class="scenario-badge badge-danger" data-i18n="scenarios.spoof.tag">防誤轉／冒名</span>
+          <strong class="scenario-name" data-i18n="scenarios.spoof.title">🚨 連結被轉發給其他人填寫</strong>
+          <span class="scenario-desc" data-i18n="scenarios.spoof.desc">偵測登入帳號不符，即時攔截並通報主席</span>
+        </button>
+        <button id="scenOverlap" class="scenario-btn" type="button" data-scenario="overlap">
+          <span class="scenario-badge badge-warn" data-i18n="scenarios.overlap.tag">自動把關</span>
+          <strong class="scenario-name" data-i18n="scenarios.overlap.title">⚠️ 理事忘記申報關聯機構</strong>
+          <span class="scenario-desc" data-i18n="scenarios.overlap.desc">系統比對年度紀錄發現重疊，暫緩開權待主席決定</span>
+        </button>
+      </div>
+    </section>
+
     <div class="grid-2">
+      <!-- 1. 自訂申報模擬 -->
       <section class="card">
-        <h2 data-i18n="panelIntakeTitle">1. 會前利益衝突申報與身份閘門模擬</h2>
+        <h2 data-i18n="panelIntakeTitle">1. 模擬理事填寫會前申報表</h2>
+        <p class="section-hint" data-i18n="panelIntakeHint">你亦可以手動更改以下選項，測試不同組合下的處理結果：</p>
 
         <div class="form-group">
-          <label for="simAgenda" data-i18n="lblAgenda">敏感議程與機密資料夾</label>
+          <label for="simAgenda" data-i18n="lblAgenda">會議議程（對應獨立機密資料夾）</label>
           <select id="simAgenda">
             <option value="AG-01">[AG-01] 專業資格認證與課程評審標書</option>
             <option value="AG-02">[AG-02] 會員專業操守紀律聆訊小組</option>
@@ -114,32 +172,34 @@
         </div>
 
         <div class="form-group">
-          <label for="simIdentity" data-i18n="lblIdentity">表單登入實名核驗模式</label>
+          <label for="simIdentity" data-i18n="lblIdentity">提交人登入的 Google 帳號</label>
           <select id="simIdentity">
-            <option value="MATCH">✅ 實名相符：M001 陳大文理事（已驗證帳號符合白名單）</option>
-            <option value="MISMATCH">🚨 冒名攔截：預填連結遭轉發至非登記帳號提交</option>
+            <option value="MATCH">✅ 本人帳號：M001 陳大文理事（與學會名冊一致）</option>
+            <option value="MISMATCH">🚨 非本人帳號：表單連結被轉發至外人或私人帳號提交</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="simDecl" data-i18n="lblDecl">理事利益衝突申報類別</label>
+          <label for="simDecl" data-i18n="lblDecl">申報選項</label>
           <select id="simDecl">
-            <option value="CLEAR">無利益衝突 — 申請開通限時唯讀權限</option>
-            <option value="POTENTIAL">潛在利益衝突 — 主動體面避席並隔離文件</option>
-            <option value="STANDING_HIT">申報無衝突，但命中年度常設利益關鍵字</option>
+            <option value="CLEAR">無利益衝突 — 申請檢視是次議程機密文件</option>
+            <option value="POTENTIAL">有潛在利益衝突 — 主動避席，不檢視機密文件</option>
+            <option value="STANDING_HIT">申報無衝突，但議程涉及理事年度已登記的關聯機構</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="simDetails" data-i18n="lblDetails">簡要備註（上限 200 字，嚴禁填寫刑事、紀律或敏感案情）</label>
+          <label for="simDetails" data-i18n="lblDetails">簡要備註（上限 200 字，為保障私隱請勿填寫敏感案情）</label>
           <input id="simDetails" type="text" maxlength="200" value="申請查閱評審委員會機密標書摘要文件" />
         </div>
 
-        <button id="simRunBtn" class="btn-primary" type="button" data-i18n="btnRun">執行確定性管治閘門與雲端權限派發</button>
+        <button id="simRunBtn" class="btn-primary" type="button" data-i18n="btnRun">模擬提交申報表，查看系統處理結果</button>
       </section>
 
+      <!-- 2. 四角色視角 -->
       <section class="card">
-        <h2 data-i18n="panelRbacTitle">2. 職責分離與雲端權限隔離視角</h2>
+        <h2 data-i18n="panelRbacTitle">2. 切換角色：4 類同事實際會見到甚麼？</h2>
+        <p class="section-hint" data-i18n="panelRbacHint">同一份機密議程文件，不同身份看到的畫面與權限完全分開（職責分離）：</p>
 
         <div class="role-tabs">
           <button id="tabMember" class="role-tab active-member" type="button" data-i18n="tabs.MEMBER">申報理事</button>
@@ -157,21 +217,21 @@
         <table>
           <thead>
             <tr>
-              <th data-i18n="thResource">受控 Google Workspace 資源</th>
-              <th data-i18n="thAccess">當前切換角色之實際權限</th>
+              <th data-i18n="thResource">學會 Google Workspace 檔案</th>
+              <th data-i18n="thAccess">該角色實際獲得的權限</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td data-i18n="resFolder">📁 機密議程資料夾（預設不公開）</td>
+              <td data-i18n="resFolder">📁 機密議程資料夾（預設鎖定不公開）</td>
               <td id="permFolder" class="status-locked"></td>
             </tr>
             <tr>
-              <td data-i18n="resSheets">📊 管治基準與狀態索引試算表</td>
+              <td data-i18n="resSheets">📊 理事名冊與申報狀態總表</td>
               <td id="permSheets" class="status-locked"></td>
             </tr>
             <tr>
-              <td data-i18n="resAudit">🔐 防篡改偵測審計日誌（SHA-256）</td>
+              <td data-i18n="resAudit">🔐 防改動審計紀錄表</td>
               <td id="permAudit" class="status-locked"></td>
             </tr>
           </tbody>
@@ -179,10 +239,12 @@
       </section>
     </div>
 
+    <!-- 3. 防偷改審計紀錄 -->
     <section class="card">
-      <h2 data-i18n="panelAuditTitle">3. SHA-256 防篡改偵測雜湊鏈與存證模擬</h2>
+      <h2 data-i18n="panelAuditTitle">3. 防偷改審計紀錄（如何向核數師證明無人修改？）</h2>
+      <p class="section-hint" data-i18n="panelAuditHint">系統會為每筆紀錄蓋上連環「數碼封條（SHA-256）」，每一列都扣住上一列的封條編號。試按下方紅色按鈕模擬「偷改第 2 筆紀錄」，看看系統如何即時偵測異常：</p>
       <div class="audit-controls">
-        <button id="verifyChainBtn" class="btn-secondary" type="button" data-i18n="btnVerify">🔍 驗證雜湊鏈完整性</button>
+        <button id="verifyChainBtn" class="btn-secondary" type="button" data-i18n="btnVerify">🔍 檢查全部數碼封條</button>
         <button id="tamperRowBtn" class="btn-danger" type="button"></button>
         <span id="chainStatusBadge" class="status-ok status-badge"></span>
       </div>
@@ -190,12 +252,12 @@
         <table>
           <thead>
             <tr>
-              <th data-i18n="auditHeaders.logId">日誌編號</th>
-              <th data-i18n="auditHeaders.eventType">事件類別</th>
-              <th data-i18n="auditHeaders.target">議程／對象</th>
-              <th data-i18n="auditHeaders.aclResult">權限處置結果</th>
-              <th data-i18n="auditHeaders.prevHash">前序指紋</th>
-              <th data-i18n="auditHeaders.rowHash">本列指紋（SHA-256）</th>
+              <th data-i18n="auditHeaders.logId">紀錄編號</th>
+              <th data-i18n="auditHeaders.eventType">處理事件</th>
+              <th data-i18n="auditHeaders.target">議程／理事</th>
+              <th data-i18n="auditHeaders.aclResult">權限處理結果</th>
+              <th data-i18n="auditHeaders.prevHash">連接上列封條</th>
+              <th data-i18n="auditHeaders.rowHash">本列數碼封條 (SHA-256)</th>
             </tr>
           </thead>
           <tbody id="auditTableBody"></tbody>
