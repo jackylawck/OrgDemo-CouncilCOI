@@ -11,6 +11,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const simRunBtn = $("simRunBtn");
   const langBtn = $("langBtn");
 
+  const scenarioButtons = Array.from(document.querySelectorAll(".scenario-btn"));
+
   const tabMember = $("tabMember");
   const tabSec = $("tabSec");
   const tabChair = $("tabChair");
@@ -30,7 +32,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const tamperRowBtn = $("tamperRowBtn");
   const chainStatusBadge = $("chainStatusBadge");
 
-  // 支援 ?lang=en 網址直連與本機偏好記憶
+  const SCENARIO_PRESETS = {
+    clear: { agenda: "AG-01", identity: "MATCH", decl: "CLEAR" },
+    conflict: { agenda: "AG-01", identity: "MATCH", decl: "POTENTIAL" },
+    spoof: { agenda: "AG-02", identity: "MISMATCH", decl: "CLEAR" },
+    overlap: { agenda: "AG-01", identity: "MATCH", decl: "STANDING_HIT" }
+  };
+
   function resolveInitialLang() {
     const param = new URLSearchParams(window.location.search).get("lang");
     if (param === "en") return "en";
@@ -44,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentLang = resolveInitialLang();
   let currentRole = "MEMBER";
+  let activeScenario = "clear";
   let isTampered = false;
   let originalRow2AclCode = null;
   let isBusy = false;
@@ -52,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     agendaId: "AG-01",
     state: "GRANTED",
     aclCode: "GRANTED_VIEWER_VERIFIED",
-    details: I18N[currentLang].defaultRemark
+    details: I18N[currentLang].scenarios.clear.remark
   };
 
   let auditLedger = [];
@@ -180,12 +189,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const tdPrev = document.createElement("td");
       tdPrev.className = "hash-mono";
       tdPrev.title = row.prevHash;
-      tdPrev.textContent = row.prevHash === "GENESIS_BLOCK" ? "GENESIS_BLOCK" : `${row.prevHash.slice(0, 16)}...`;
+      tdPrev.textContent = row.prevHash === "GENESIS_BLOCK" ? "GENESIS_BLOCK" : `${row.prevHash.slice(0, 14)}...`;
 
       const tdHash = document.createElement("td");
       tdHash.className = "hash-mono";
       tdHash.title = row.rowHash;
-      tdHash.textContent = `${row.rowHash.slice(0, 22)}...`;
+      tdHash.textContent = `${row.rowHash.slice(0, 20)}...`;
 
       tr.append(tdId, tdEvent, tdTarget, tdAcl, tdPrev, tdHash);
       fragment.appendChild(tr);
@@ -227,6 +236,27 @@ document.addEventListener("DOMContentLoaded", () => {
     tamperRowBtn.textContent = isTampered ? dict.btnRestore : dict.btnTamper;
   }
 
+  function syncActiveScenarioButtons() {
+    scenarioButtons.forEach((btn) => {
+      const isActive = btn.getAttribute("data-scenario") === activeScenario;
+      btn.classList.toggle("active-scenario", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  function translatePresetRemarkIfMatched(prevLang, nextLang) {
+    const prevScenarios = I18N[prevLang].scenarios;
+    const nextScenarios = I18N[nextLang].scenarios;
+    Object.keys(prevScenarios).forEach((key) => {
+      if (simDetails.value === prevScenarios[key].remark) {
+        simDetails.value = nextScenarios[key].remark;
+      }
+      if (lastOutcome.details === prevScenarios[key].remark) {
+        lastOutcome.details = nextScenarios[key].remark;
+      }
+    });
+  }
+
   function applyStaticI18n() {
     const dict = t();
     document.documentElement.lang = currentLang;
@@ -250,22 +280,15 @@ document.addEventListener("DOMContentLoaded", () => {
       if (dict.declarations[opt.value]) opt.text = dict.declarations[opt.value];
     });
 
-    const otherLang = currentLang === "en" ? "zh-HK" : "en";
-    if (simDetails.value === I18N[otherLang].defaultRemark) {
-      simDetails.value = dict.defaultRemark;
-      if (lastOutcome.details === I18N[otherLang].defaultRemark) {
-        lastOutcome.details = dict.defaultRemark;
-      }
-    }
-
     updateTamperButtonLabel();
+    syncActiveScenarioButtons();
   }
 
   function renderRoleScopedNotification() {
     const dict = t();
     const n = dict.notifications;
     const mp = dict.metaPrefix;
-    const headHash = auditLedger.length > 0 ? auditLedger[auditLedger.length - 1].rowHash.slice(0, 20) : "GENESIS_BLOCK";
+    const headHash = auditLedger.length > 0 ? auditLedger[auditLedger.length - 1].rowHash.slice(0, 18) : "GENESIS_BLOCK";
     const remark = lastOutcome.details
       ? (currentLang === "en" ? ` (${lastOutcome.details})` : `（${lastOutcome.details}）`)
       : "";
@@ -381,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderRoleScopedNotification();
   }
 
-  simRunBtn.addEventListener("click", async () => {
+  async function executeSimulation() {
     if (isBusy) return;
     isBusy = true;
     simRunBtn.disabled = true;
@@ -415,11 +438,40 @@ document.addEventListener("DOMContentLoaded", () => {
       isBusy = false;
       simRunBtn.disabled = false;
     }
+  }
+
+  scenarioButtons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const key = btn.getAttribute("data-scenario");
+      const preset = SCENARIO_PRESETS[key];
+      if (!preset) return;
+
+      activeScenario = key;
+      syncActiveScenarioButtons();
+
+      simAgenda.value = preset.agenda;
+      simIdentity.value = preset.identity;
+      simDecl.value = preset.decl;
+      simDetails.value = t().scenarios[key].remark;
+
+      await executeSimulation();
+    });
   });
 
+  [simAgenda, simIdentity, simDecl].forEach((control) => {
+    control.addEventListener("change", () => {
+      activeScenario = null;
+      syncActiveScenarioButtons();
+    });
+  });
+
+  simRunBtn.addEventListener("click", executeSimulation);
+
   langBtn.addEventListener("click", async () => {
+    const prevLang = currentLang;
     currentLang = currentLang === "zh-HK" ? "en" : "zh-HK";
     try { window.localStorage.setItem("councilcoi_lang", currentLang); } catch (e) {}
+    translatePresetRemarkIfMatched(prevLang, currentLang);
     applyStaticI18n();
     renderSimulation();
     renderAuditTable();
@@ -450,6 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
     await verifyAuditChain();
   });
 
+  simDetails.value = t().scenarios.clear.remark;
   applyStaticI18n();
   initDefaultAuditChain().then(() => renderSimulation());
 });
