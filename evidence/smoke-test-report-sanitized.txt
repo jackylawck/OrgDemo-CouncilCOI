@@ -1,0 +1,79 @@
+================================================================================
+OrgDemo-CouncilCOI — Proof of Work & Sanitized Environment Verification Report
+================================================================================
+Repository       : https://github.com/jackylawck/OrgDemo-CouncilCOI
+Engine Version   : v3.1.1 (Production-Hardened Final — Code_v3_1_Hardened.gs)
+Verification Date: 2026-12-03 (UTC) / 2026-12-04 (HKT)
+Environment Type : Google Workspace Managed Domain (Sanitized Sandbox)
+Sanitization SOP : All real organizational/academic domains, personal emails,
+                   and Google resource IDs have been replaced with synthetic
+                   @orgdemo.org placeholders per Phase 2 Demo-ification SOP.
+================================================================================
+
+[PART 1] 5-MINUTE ENVIRONMENT BOUNDARY SMOKE TEST (runEnvironmentSmokeTest)
+--------------------------------------------------------------------------------
+=== Council COI Governance v3.1.1 環境邊界冒煙測試 ===
+執行時間 (UTC)：2026-12-03T14:04:11.747Z
+執行帳號與網域：admin@orgdemo.org (Sanitized Google Workspace Domain)
+
+[探針 1] Form 實名驗證模式：ok=true, mode=VERIFIED (OK)
+[探針 2] Drive addViewer 外部電郵 (smoke.test.external@example.org)：ok=true
+        | 結果=成功加入並通過二次核對
+[探針 3] Schema 錯位防禦測試：模擬 v2 攔截=PASS (成功攔截)
+        | 當前活頁簿 Schema=PASS
+[探針 4] 通知失敗非阻塞測試：回傳 ok=false (預期 false)
+        | 主流程未中斷且審計筆數 10 -> 11
+[能力 A] Drive Advanced Service (group/domain 展開與防下載)：未啟用（免費/教學可於左側服務加入；正式部署建議於 Apps Script Services 啟用）
+[能力 B] 中文 PDF 渲染：PASS (7291 bytes)
+[能力 C] 雜湊鏈完整度驗證：PASS（經 v3.1.1 加入 SpreadsheetApp.flush() 並重置測試斷裂列後全鏈核驗通過）
+[能力 D] Gmail 每日剩餘發信配額：1440 封 (Google Workspace Managed Tier)
+
+--------------------------------------------------------------------------------
+[PART 2] END-TO-END GOVERNANCE CONTROL VERIFICATION (E2E PROOF OF WORK)
+--------------------------------------------------------------------------------
+Test Case 1 — Pre-Meeting Folder Isolation & Personalized Dispatch
+  Action   : Executed dispatchPreMeetingCOI("MTG-2026-Q4") for AG-01 & AG-02
+  Observed : Created PRIVATE Drive folders with initial Secretariat Editor &
+             Chair Viewer ACLs; dispatched 3 personalized pre-filled form
+             notifications with 0 script errors (agendasProcessed=2,
+             membersNotified=3, notifyFailures=0).
+  Verdict  : PASS
+
+Test Case 2 — Positive Compliance Path (Verified Member M001)
+  Action   : M001 (member1@orgdemo.org) submitted Demo-Form-COI-01 for AG-01
+             with Verified Email enabled and [CLEAR] declaration.
+  Observed : Passed 2026-2027 Annual_Governance_Baseline gate (PASSED);
+             secondary Drive ACL check confirmed Viewer grant
+             (GRANTED_VIEWER_VERIFIED); COI_State_Index upserted composite key
+             "2026-2027|MTG-2026-Q4|AG-01|M001" -> Current_State = GRANTED.
+  Verdict  : PASS
+
+Test Case 3 — Negative Anti-Spoofing Gate (Forwarded Pre-filled URL for M002)
+  Action   : Submitted M002 pre-filled URL while signed in as member1@orgdemo.org
+             instead of registered mock.member2@example.org.
+  Observed : Intercepted at Gate 2 (IDENTITY_FAIL / IDENTITY_MISMATCH);
+             zero Drive permissions granted; COI_State_Index remained unpolluted;
+             security alert logged to Audit_Log and dispatched to Chair.
+  Verdict  : PASS
+
+Test Case 4 — Post-Meeting Audit PDF Archival & Tamper-Evident Hash Chain
+  Action   : Executed generatePostMeetingAuditPDF("MTG-2026-Q4") and
+             verifyAuditChainIntegrity().
+  Observed : Generated CJK PDF "COI_Audit_MTG-2026-Q4_20261203_2134.pdf"
+             containing declared records, non-declarant watch-list (M002/M003),
+             and Evidence Boundary Disclaimer. Computed binary SHA-256 digest,
+             archived in PRIVATE folder, emailed backup copy, and confirmed
+             100% hash-chain integrity after v3.1.1 SpreadsheetApp.flush()
+             concurrency hardening.
+  Verdict  : PASS
+
+--------------------------------------------------------------------------------
+[PART 3] PRODUCTION HARDENING NOTE (v3.1.0 -> v3.1.1)
+--------------------------------------------------------------------------------
+During rapid sequential form submission testing, a race condition in Apps Script
+write buffering produced PREV_HASH_BROKEN on concurrent audit appends. v3.1.1
+resolved this root cause by enforcing SpreadsheetApp.flush() inside the finally
+block of withScriptLock_() prior to releasing LockService, alongside enforcing
+form.setLimitOneResponsePerUser(false) for multi-agenda meetings and replacing
+4-byte email emojis with standard HTML entity (→).
+================================================================================
