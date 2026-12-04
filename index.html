@@ -7,9 +7,9 @@
   <!-- 🔍 Google Search Console 擁有權驗證 -->
   <meta name="google-site-verification" content="JZ5UohX-CcP_fQV0_DI9VadkKY4ZoTTkUifL88-fIcY" />
 
-  <!-- 🔍 基礎 SEO 核心標籤（克制精準之參考實作表述） -->
-  <title>OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型 (Google Workspace)</title>
-  <meta name="description" content="OrgDemo-CouncilCOI 是一個面向香港專業學會理事會及專責委員會的零授權利益衝突（COI）管治參考實作原型。基於 Google Workspace 與確定性規則引擎，示範預設零權限 Drive ACL 隔離、體面避席流程與 SHA-256 防篡改偵測審計日誌。" />
+  <!-- 🔍 基礎 SEO 核心標籤 -->
+  <title>OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型</title>
+  <meta name="description" content="OrgDemo-CouncilCOI 是一個面向香港專業學會理事會及專責委員會的零授權利益衝突（COI）管治參考實作原型。基於 Google Workspace 與確定性規則引擎，示範預設零權限權限隔離、體面避席流程與 SHA-256 防篡改偵測審計日誌。" />
   <meta name="keywords" content="OrgDemo-CouncilCOI, 利益衝突申報, 專業學會管治, Google Workspace, Apps Script, Drive ACL 隔離, SHA-256 雜湊鏈, Governance-as-Code, PDPO 資料最小化, 參考實作" />
   <meta name="author" content="羅子淇 (Jacky Law)" />
   <meta name="robots" content="index, follow" />
@@ -19,7 +19,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jackylawck.github.io/OrgDemo-CouncilCOI/" />
   <meta property="og:title" content="OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型" />
-  <meta property="og:description" content="零 AI 確定性規則引擎：示範 Google Drive 預設零權限隔離、Maker-Checker 職責分離與 SHA-256 防篡改偵測審計鏈（對齊香港防貪及私隱控制原則）。" />
+  <meta property="og:description" content="零 AI 確定性規則引擎：示範 Google Drive 預設零權限隔離、職責分離與 SHA-256 防篡改偵測審計鏈（對齊香港防貪及私隱控制原則）。" />
   <meta property="og:image" content="https://jackylawck.github.io/OrgDemo-CouncilCOI/icon-512.png" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
@@ -34,7 +34,7 @@
   <meta name="twitter:description" content="Zero-license Google Workspace reference implementation for deterministic COI gating, Drive ACL isolation, and SHA-256 tamper-evident audit logging." />
   <meta name="twitter:image" content="https://jackylawck.github.io/OrgDemo-CouncilCOI/icon-512.png" />
 
-  <!-- 📱 PWA 與手機加入主畫面設定（iOS Safari + Android Chrome） -->
+  <!-- 📱 PWA 與手機加入主畫面設定 -->
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
@@ -45,7 +45,7 @@
   <meta name="theme-color" content="#102a43" />
   <meta name="application-name" content="OrgDemo-CouncilCOI" />
 
-  <!-- 🛡️ 嚴格內容安全策略 (Strict CSP：零外部 CDN、禁止內聯腳本) 與權限隔離 -->
+  <!-- 🛡️ 嚴格內容安全策略 (Strict CSP) 與權限隔離 -->
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'none';
     script-src 'self';
@@ -62,7 +62,7 @@
   <meta http-equiv="Permissions-Policy" content="accelerometer=(), gyroscope=(), magnetometer=(), microphone=(), camera=(), geolocation=(), payment=(), usb=()" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <!-- 📊 結構化資料 (JSON-LD：標明為開源參考架構示範，非商業認證產品) -->
+  <!-- 📊 結構化資料 (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,7 +70,7 @@
     "name": "OrgDemo-CouncilCOI",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web, Google Workspace",
-    "softwareVersion": "3.1.1",
+    "softwareVersion": "3.1.2",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://jackylawck.github.io/OrgDemo-CouncilCOI/",
@@ -88,7 +88,6 @@
       --bg: #f4f6f9;
       --surface: #ffffff;
       --primary: #1a365d;
-      --primary-light: #ebf4ff;
       --accent: #2b6cb0;
       --border: #d8e1eb;
       --text: #1e293b;
@@ -358,17 +357,17 @@
   <header>
     <div class="container">
       <div class="top-bar">
-        <span class="repo-badge">OrgDemo-CouncilCOI · Reference Prototype v3.1.1</span>
-        <button id="langBtn" class="lang-btn" type="button">Switch to English</button>
+        <span id="repoBadge" class="repo-badge" data-i18n="repoBadge">OrgDemo-CouncilCOI · 參考原型 v3.1.2</span>
+        <button id="langBtn" class="lang-btn" type="button" data-i18n="langToggle">English</button>
       </div>
-      <h1 id="heroTitle">專業學會利益衝突管治參考架構（CouncilCOI Reference Prototype）</h1>
-      <p id="heroSubtitle" class="subtitle">專為理事會、專責委員會及評審小組設計的零授權 Drive ACL 隔離與防篡改偵測審計原型（Google Workspace 參考實作）</p>
+      <h1 id="heroTitle" data-i18n="heroTitle">專業學會利益衝突管治參考架構原型</h1>
+      <p id="heroSubtitle" class="subtitle" data-i18n="heroSubtitle">專為理事會、專責委員會及評審小組設計的零授權雲端權限隔離與防篡改偵測審計示範（Google Workspace 參考實作）</p>
       <div class="pill-row">
-        <span class="pill">Control-Mapped: HK Cap. 201 & ICAC</span>
-        <span class="pill">Aligned: PDPO (Cap. 486) Minimization</span>
-        <span class="pill">Aligned: ISO 27001/27701 Controls</span>
-        <span class="pill">Tamper-Evident SHA-256 Chain</span>
-        <span class="pill">Zero-AI Deterministic Engine</span>
+        <span class="pill" data-i18n="pills.0">控制項對齊：香港防止賄賂條例及廉署指引</span>
+        <span class="pill" data-i18n="pills.1">對齊私隱條例資料最小化原則</span>
+        <span class="pill" data-i18n="pills.2">對齊 ISO 27001 / 27701 控制原則</span>
+        <span class="pill" data-i18n="pills.3">SHA-256 防篡改偵測雜湊鏈</span>
+        <span class="pill" data-i18n="pills.4">零 AI 確定性規則引擎</span>
       </div>
     </div>
   </header>
@@ -376,77 +375,77 @@
   <main class="container">
     <div class="grid-2">
       <section class="card">
-        <h2 id="panelIntakeTitle">1. 會前利益衝突申報與身份閘門模擬</h2>
+        <h2 data-i18n="panelIntakeTitle">1. 會前利益衝突申報與身份閘門模擬</h2>
 
         <div class="form-group">
-          <label id="lblAgenda" for="simAgenda">敏感議程與機密資料夾 (Meeting_Agendas)</label>
+          <label for="simAgenda" data-i18n="lblAgenda">敏感議程與機密資料夾</label>
           <select id="simAgenda">
-            <option value="AG-01">[AG-01] 專業資格認證與課程評審標書 (Accreditation Tender)</option>
-            <option value="AG-02">[AG-02] 會員專業操守紀律聆訊小組 (Disciplinary Hearing)</option>
-            <option value="AG-03">[AG-03] 年度研討會贊助商及採購審批 (Annual Conference Procurement)</option>
+            <option value="AG-01">[AG-01] 專業資格認證與課程評審標書</option>
+            <option value="AG-02">[AG-02] 會員專業操守紀律聆訊小組</option>
+            <option value="AG-03">[AG-03] 年度研討會贊助商及採購審批</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label id="lblIdentity" for="simIdentity">表單登入實名核驗 (EmailCollectionType.VERIFIED)</label>
+          <label for="simIdentity" data-i18n="lblIdentity">表單登入實名核驗模式</label>
           <select id="simIdentity">
-            <option value="MATCH">✅ 實名相符：M001 陳大文理事 (verified == whitelist)</option>
-            <option value="MISMATCH">🚨 冒名攔截：預填連結遭轉發至非登記 Google 帳號提交</option>
+            <option value="MATCH">✅ 實名相符：M001 陳大文理事（已驗證帳號符合白名單）</option>
+            <option value="MISMATCH">🚨 冒名攔截：預填連結遭轉發至非登記帳號提交</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label id="lblDecl" for="simDecl">理事申報類別 (Declaration Status)</label>
+          <label for="simDecl" data-i18n="lblDecl">理事利益衝突申報類別</label>
           <select id="simDecl">
-            <option value="CLEAR">[CLEAR] 無利益衝突 — 申請開通限時唯讀權限</option>
-            <option value="POTENTIAL">[POTENTIAL] 潛在利益衝突 — 主動體面避席並隔離文件</option>
-            <option value="STANDING_HIT">[CLEAR + OVERLAP] 申報無衝突，但命中年度常設利益關鍵字</option>
+            <option value="CLEAR">無利益衝突 — 申請開通限時唯讀權限</option>
+            <option value="POTENTIAL">潛在利益衝突 — 主動體面避席並隔離文件</option>
+            <option value="STANDING_HIT">申報無衝突，但命中年度常設利益關鍵字</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label id="lblDetails" for="simDetails">簡要備註（PDPO 上限 200 字，嚴禁填寫敏感情節）</label>
+          <label for="simDetails" data-i18n="lblDetails">簡要備註（上限 200 字，嚴禁填寫刑事、紀律或敏感案情）</label>
           <input id="simDetails" type="text" maxlength="200" value="申請查閱評審委員會機密標書摘要文件" />
         </div>
 
-        <button id="simRunBtn" class="btn-primary" type="button">執行確定性管治閘門與 Drive ACL 派發</button>
+        <button id="simRunBtn" class="btn-primary" type="button" data-i18n="btnRun">執行確定性管治閘門與雲端權限派發</button>
       </section>
 
       <section class="card">
-        <h2 id="panelRbacTitle">2. Maker-Checker 職責分離與 Drive ACL 隔離視角</h2>
+        <h2 data-i18n="panelRbacTitle">2. 職責分離與雲端權限隔離視角</h2>
 
         <div class="role-tabs">
-          <button id="tabMember" class="role-tab active-member" type="button">申報理事</button>
-          <button id="tabSec" class="role-tab" type="button">學會秘書處</button>
-          <button id="tabChair" class="role-tab" type="button">會長／主席</button>
-          <button id="tabAuditor" class="role-tab" type="button">義務司庫／核數</button>
+          <button id="tabMember" class="role-tab active-member" type="button" data-i18n="tabs.MEMBER">申報理事</button>
+          <button id="tabSec" class="role-tab" type="button" data-i18n="tabs.SECRETARIAT">學會秘書處</button>
+          <button id="tabChair" class="role-tab" type="button" data-i18n="tabs.CHAIR">會長／主席</button>
+          <button id="tabAuditor" class="role-tab" type="button" data-i18n="tabs.AUDITOR">義務司庫／核數</button>
         </div>
 
         <div id="notifyPreview" class="adaptive-card-preview">
-          <div id="cardTitle" class="card-title">📋 等待執行模擬...</div>
-          <div id="cardDesc" class="card-desc">請在左側選擇議程與申報情境，檢視不同管治角色在 Google Drive 與 Gmail 獲得的實際權限與通知。</div>
-          <div id="cardMeta" class="card-meta">State_Key: 2026-2027|MTG-2026-Q4|AG-01|M001</div>
+          <div id="cardTitle" class="card-title"></div>
+          <div id="cardDesc" class="card-desc"></div>
+          <div id="cardMeta" class="card-meta"></div>
         </div>
 
         <table>
           <thead>
             <tr>
-              <th id="thResource">受控 Google Workspace 資源</th>
-              <th id="thAccess">當前切換角色之實際權限</th>
+              <th data-i18n="thResource">受控 Google Workspace 資源</th>
+              <th data-i18n="thAccess">當前切換角色之實際權限</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td id="resFolder">📁 機密議程資料夾 ([CONFIDENTIAL]_AG-XX)</td>
-              <td id="permFolder" class="status-locked">🔒 PRIVATE（預設零權限）</td>
+              <td data-i18n="resFolder">📁 機密議程資料夾（預設不公開）</td>
+              <td id="permFolder" class="status-locked"></td>
             </tr>
             <tr>
-              <td id="resSheets">📊 管治基準與狀態試算表 (Council_COI_Governance)</td>
-              <td id="permSheets" class="status-locked">🔒 零後台存取權限</td>
+              <td data-i18n="resSheets">📊 管治基準與狀態索引試算表</td>
+              <td id="permSheets" class="status-locked"></td>
             </tr>
             <tr>
-              <td id="resAudit">🔐 防篡改偵測審計日誌 (Audit_Log · SHA-256)</td>
-              <td id="permAudit" class="status-locked">🔒 唯讀鎖定（僅限擁有者腳本寫入）</td>
+              <td data-i18n="resAudit">🔐 防篡改偵測審計日誌（SHA-256）</td>
+              <td id="permAudit" class="status-locked"></td>
             </tr>
           </tbody>
         </table>
@@ -454,22 +453,22 @@
     </div>
 
     <section class="card">
-      <h2 id="panelAuditTitle">3. SHA-256 防篡改偵測雜湊鏈 (Audit_Log) 與存證模擬</h2>
+      <h2 data-i18n="panelAuditTitle">3. SHA-256 防篡改偵測雜湊鏈與存證模擬</h2>
       <div class="audit-controls">
-        <button id="verifyChainBtn" class="btn-secondary" type="button">🔍 驗證雜湊鏈完整性</button>
-        <button id="tamperRowBtn" class="btn-danger" type="button">⚠️ 模擬人手竄改第 2 列紀錄（測試防篡改偵測）</button>
-        <span id="chainStatusBadge" class="status-ok status-badge">✅ 雜湊鏈完整 (PASS)</span>
+        <button id="verifyChainBtn" class="btn-secondary" type="button" data-i18n="btnVerify">🔍 驗證雜湊鏈完整性</button>
+        <button id="tamperRowBtn" class="btn-danger" type="button"></button>
+        <span id="chainStatusBadge" class="status-ok status-badge"></span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Log_ID</th>
-              <th>Event_Type</th>
-              <th>Agenda / Member</th>
-              <th>ACL_Result</th>
-              <th>Prev_Hash (前序指紋)</th>
-              <th>Row_Hash (SHA-256 鏈指紋)</th>
+              <th data-i18n="auditHeaders.logId">日誌編號</th>
+              <th data-i18n="auditHeaders.eventType">事件類別</th>
+              <th data-i18n="auditHeaders.target">議程／對象</th>
+              <th data-i18n="auditHeaders.aclResult">權限處置結果</th>
+              <th data-i18n="auditHeaders.prevHash">前序指紋</th>
+              <th data-i18n="auditHeaders.rowHash">本列指紋（SHA-256）</th>
             </tr>
           </thead>
           <tbody id="auditTableBody"></tbody>
@@ -477,14 +476,17 @@
       </div>
     </section>
 
-    <footer id="footerNote">
-      OrgDemo-CouncilCOI · Open-Source Reference Implementation by 羅子淇 (Jacky Law) · Non-Certified Architectural Prototype<br />
-      <a href="https://github.com/jackylawck/OrgDemo-CouncilCOI" target="_blank" rel="noopener">GitHub Repo</a> ·
-      <a href="https://github.com/jackylawck/OrgDemo-CouncilCOI/blob/main/COMPLIANCE.md" target="_blank" rel="noopener">COMPLIANCE.md</a> ·
-      <a href="https://github.com/jackylawck/OrgDemo-CouncilCOI/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>
+    <footer>
+      <div data-i18n="footerCredit">OrgDemo-CouncilCOI · 羅子淇 (Jacky Law) 開源參考實作 · 非官方認證之架構示範原型</div>
+      <div>
+        <a href="https://github.com/jackylawck/OrgDemo-CouncilCOI" target="_blank" rel="noopener" data-i18n="footerLinks.repo">GitHub 儲存庫</a> ·
+        <a href="https://github.com/jackylawck/OrgDemo-CouncilCOI/blob/main/COMPLIANCE.md" target="_blank" rel="noopener" data-i18n="footerLinks.compliance">法規適用與零 AI 聲明</a> ·
+        <a href="https://github.com/jackylawck/OrgDemo-CouncilCOI/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footerLinks.security">安全政策與免責邊界</a>
+      </div>
     </footer>
   </main>
 
+  <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
