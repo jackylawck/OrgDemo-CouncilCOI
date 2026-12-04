@@ -8,10 +8,9 @@
   <meta name="google-site-verification" content="JZ5UohX-CcP_fQV0_DI9VadkKY4ZoTTkUifL88-fIcY" />
 
   <!-- 🔍 基礎 SEO 核心標籤 -->
-  <title>OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型 — 羅子淇 (Jacky Law)</title>
-  <meta name="description" content="OrgDemo-CouncilCOI 是一個面向香港專業學會理事會及專責委員會的零授權利益衝突（COI）管治參考實作原型（羅子淇 Jacky Law 設計）。基於 Google Workspace 與確定性規則引擎，示範預設零權限權限隔離、體面避席流程與 SHA-256 防篡改偵測審計日誌。" />
-  <meta name="keywords" content="OrgDemo-CouncilCOI, 羅子淇, Jacky Law, 利益衝突申報, 專業學會管治, Google Workspace, Apps Script, Drive ACL 隔離, SHA-256 雜湊鏈, Governance-as-Code, PDPO 資料最小化, 參考實作" />
-  <meta name="author" content="羅子淇 (Jacky Law)" />
+  <title>OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型</title>
+  <meta name="description" content="OrgDemo-CouncilCOI 是一個面向香港專業學會理事會及專責委員會的零授權利益衝突（COI）管治參考實作原型。基於 Google Workspace 與確定性規則引擎，示範預設零權限權限隔離、體面避席流程與 SHA-256 防篡改偵測審計日誌。" />
+  <meta name="keywords" content="OrgDemo-CouncilCOI, 利益衝突申報, 專業學會管治, Google Workspace, Apps Script, Drive ACL 隔離, SHA-256 雜湊鏈, Governance-as-Code, PDPO 資料最小化, 參考實作" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://jackylawck.github.io/OrgDemo-CouncilCOI/" />
 
@@ -19,7 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jackylawck.github.io/OrgDemo-CouncilCOI/" />
   <meta property="og:title" content="OrgDemo-CouncilCOI | 專業學會利益衝突管治參考架構原型" />
-  <meta property="og:description" content="零 AI 確定性規則引擎：示範 Google Drive 預設零權限隔離、職責分離與 SHA-256 防篡改偵測審計鏈（羅子淇 Jacky Law 參考實作）。" />
+  <meta property="og:description" content="零 AI 確定性規則引擎：示範 Google Drive 預設零權限隔離、職責分離與 SHA-256 防篡改偵測審計鏈（對齊香港防貪及私隱控制原則）。" />
   <meta property="og:image" content="https://jackylawck.github.io/OrgDemo-CouncilCOI/icon-512.png" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
@@ -31,7 +30,7 @@
   <!-- 🐦 Twitter / X Cards -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="OrgDemo-CouncilCOI | Council & Committee COI Governance Reference Prototype" />
-  <meta name="twitter:description" content="Zero-license Google Workspace reference implementation by 羅子淇 (Jacky Law) for deterministic COI gating, Drive ACL isolation, and SHA-256 tamper-evident audit logging." />
+  <meta name="twitter:description" content="Zero-license Google Workspace reference implementation for deterministic COI gating, Drive ACL isolation, and SHA-256 tamper-evident audit logging." />
   <meta name="twitter:image" content="https://jackylawck.github.io/OrgDemo-CouncilCOI/icon-512.png" />
 
   <!-- 📱 PWA 與手機加入主畫面設定 -->
@@ -45,7 +44,7 @@
   <meta name="theme-color" content="#102a43" />
   <meta name="application-name" content="OrgDemo-CouncilCOI" />
 
-  <!-- 🛡️ 零內聯嚴格內容安全策略 (Strict CSP：移除 unsafe-inline) 與權限隔離 -->
+  <!-- 🛡️ 零內聯嚴格內容安全策略 (Strict CSP) 與權限隔離 -->
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'none';
     script-src 'self';
@@ -72,15 +71,11 @@
     "name": "OrgDemo-CouncilCOI",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web, Google Workspace",
-    "softwareVersion": "3.1.4",
+    "softwareVersion": "3.1.5",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://jackylawck.github.io/OrgDemo-CouncilCOI/",
     "codeRepository": "https://github.com/jackylawck/OrgDemo-CouncilCOI",
-    "author": {
-      "@type": "Person",
-      "name": "羅子淇 (Jacky Law)"
-    },
     "description": "Zero-license, deterministic Google Workspace reference implementation demonstrating Conflict of Interest (COI) gating, Drive folder ACL isolation, and SHA-256 tamper-evident audit logging for professional bodies."
   }
   </script>
@@ -89,12 +84,11 @@
   <header>
     <div class="container">
       <div class="top-bar">
-        <span id="repoBadge" class="repo-badge" data-i18n="repoBadge">OrgDemo-CouncilCOI · 參考原型 v3.1.4</span>
+        <span id="repoBadge" class="repo-badge" data-i18n="repoBadge">OrgDemo-CouncilCOI · 參考原型 v3.1.5</span>
         <button id="langBtn" class="lang-btn" type="button" data-i18n="langToggle">English</button>
       </div>
       <h1 id="heroTitle" data-i18n="heroTitle">專業學會利益衝突管治參考架構原型</h1>
       <p id="heroSubtitle" class="subtitle" data-i18n="heroSubtitle">專為理事會、專責委員會及評審小組設計的零授權雲端權限隔離與防篡改偵測審計示範（Google Workspace 參考實作）</p>
-      <p id="heroAuthor" class="author-byline" data-i18n="heroAuthor">架構設計與參考實作：羅子淇 (Jacky Law)</p>
       <div class="pill-row">
         <span class="pill" data-i18n="pills.0">控制項對齊：香港防止賄賂條例及廉署指引</span>
         <span class="pill" data-i18n="pills.1">對齊私隱條例資料最小化原則</span>
@@ -210,7 +204,7 @@
     </section>
 
     <footer>
-      <div data-i18n="footerCredit">OrgDemo-CouncilCOI · 羅子淇 (Jacky Law) 開源參考實作 · 非官方認證之架構示範原型</div>
+      <div data-i18n="footerCredit">OrgDemo-CouncilCOI · 開源參考實作 · 非官方認證之架構示範原型</div>
       <div>
         <a href="https://github.com/jackylawck/OrgDemo-CouncilCOI" target="_blank" rel="noopener" data-i18n="footerLinks.repo">GitHub 儲存庫</a> ·
         <a href="https://github.com/jackylawck/OrgDemo-CouncilCOI/blob/main/COMPLIANCE.md" target="_blank" rel="noopener" data-i18n="footerLinks.compliance">法規適用與零 AI 聲明</a> ·
